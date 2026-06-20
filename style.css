@@ -1,0 +1,235 @@
+        /* --- 基本設定とリセット --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #fcfcfc;
+            color: #333;
+            line-height: 1.7;
+        }
+        a {
+            text-decoration: none;
+            color: #ff4500;
+            transition: all 0.3s ease;
+        }
+
+        /* --- ヘッダー --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px 5%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .headerlogo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .headerlogo h1 {
+            font-size: 1.4rem;
+            color: #222;
+            font-weight: 700;
+        }
+        .headerlogo:hover h1 {
+            color: #ff4500;
+        }
+        .header-nav {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .header-nav a {
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 5px 0;
+            position: relative;
+        }
+        /* ホバー時の下線アニメーション */
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ff4500;
+            transition: width 0.3s ease;
+        }
+        .header-nav a:hover {
+            color: #ff4500;
+        }
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- メインコンテンツ --- */
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        /* セクション共通 */
+        .section-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            margin-bottom: 30px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            color: #222;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 15px;
+        }
+        /* 見出しの左側のアクセント線 */
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15%;
+            height: 70%;
+            width: 5px;
+            background-color: #ff4500;
+            border-radius: 3px;
+        }
+        h2:not(:first-of-type) {
+            margin-top: 40px;
+        }
+        p {
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        /* --- ランキングリスト --- */
+        ol {
+            list-style: none;
+            counter-reset: ranking-counter;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        ol li {
+            counter-increment: ranking-counter;
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        ol li:hover {
+            transform: translateX(5px);
+            background: #fff5f0;
+        }
+        /* 数字バッジの装飾 */
+        ol li::before {
+            content: counter(ranking-counter);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: #ddd;
+            color: #fff;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 0.9rem;
+        }
+        /* 上位3位の色分け */
+        ol li:nth-child(1)::before { background-color: #dad23a; } /* 金 */
+        ol li:nth-child(2)::before { background-color: #9fa0a0; } /* 銀 */
+        ol li:nth-child(3)::before { background-color: #b87333; } /* 銅 */
+
+        /* --- レスポンシブ (スマホ対応) --- */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+            .header-nav {
+                gap: 15px;
+            }
+            .section-box {
+                padding: 20px;
+            }
+        }
+
+  /* テーブルの装飾 */
+  .profile-table {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    border-collapse: collapse;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* 見出し（th）とデータ（td）の共通設定 */
+  .profile-table th, 
+  .profile-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  /* 見出し（th）のスタイル */
+  .profile-table th {
+    width: 30%;
+    background-color: #4a90e2;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  /* データ（td）のスタイル */
+  .profile-table td {
+    width: 70%;
+    color: #495057;
+    line-height: 1.6;
+  }
+
+  /* 最後の行のボーダーを消す */
+  .profile-table tr:last-child th,
+  .profile-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* レスポンシブ対応（スマホサイズ） */
+  @media (max-width: 600px) {
+    .profile-table, 
+    .profile-table tbody, 
+    .profile-table tr, 
+    .profile-table th, 
+    .profile-table td {
+      display: block;
+      width: 100%;
+    }
+    .profile-table th {
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+    .profile-table td {
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+  }
